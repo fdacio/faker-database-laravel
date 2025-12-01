@@ -1,0 +1,39 @@
+name: faker-database-laravel
+
+services:
+  #Aplicacao Laravel FAKE-DATABASE
+  app:
+    container_name: faker_database_laravel
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - /c/Users/dacio.braga/PHPProjects/faker-database-laravel:/var/www/html
+    ports:
+      - "8085:80"
+    depends_on:
+      - postgres
+    networks:
+      - laravel
+
+  #Banco de Dados Postgres 15 para o SIVO
+  postgres:
+    image: postgres:15
+    container_name: sivo_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: db_sivo_1
+      POSTGRES_USER: sivo
+      POSTGRES_PASSWORD: sivo1234
+    ports:
+      - "5436:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - laravel
+
+networks:
+  laravel:
+
+volumes:
+  pg_data:
