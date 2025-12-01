@@ -10,7 +10,7 @@ services:
     volumes:
       - /c/Users/dacio.braga/PHPProjects/faker-database-laravel:/var/www/html
     ports:
-      - "8085:80"
+      - "8084:80"
     depends_on:
       - postgres
     networks:
