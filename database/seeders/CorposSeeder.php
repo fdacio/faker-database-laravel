@@ -22,11 +22,11 @@ class CorposSeeder extends Seeder
         //$faker->addProvider(new \Faker\Provider\pt_BR\Person($faker));
         //$faker->addProvider(new \Faker\Provider\pt_BR\Address($faker));
         //$faker->addProvider(new \Faker\Provider\pt_BR\PhoneNumber($faker));
-        
+
         // Faker EN (somente para nomes)
         $fakerEN = FakerFactory::create('en_US');
 
-        Corpo::chunk(100, function ($corpos)use ($fakerBR, $fakerEN) {
+        Corpo::chunk(100, function ($corpos) use ($fakerBR, $fakerEN) {
             foreach ($corpos as $corpo) {
                 $updates[] = [
                     'id'   => $corpo->id,
@@ -48,7 +48,7 @@ class CorposSeeder extends Seeder
         });
     }
 
-        /**
+    /**
      * Gerador simples de RG aleatório com DV
      */
     private function gerarRG()
@@ -71,5 +71,4 @@ class CorposSeeder extends Seeder
 
         return $numeroBase . $dv;
     }
-
 }
