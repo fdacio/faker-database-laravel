@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Corpo;
 use Illuminate\Http\Request;
 
 class CorpoController extends Controller
@@ -36,7 +37,7 @@ class CorpoController extends Controller
      */
     public function show($id)
     {
-        //
+        return Corpo::find($id);
     }
 
     /**
