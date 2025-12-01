@@ -19,7 +19,7 @@ services:
   #Banco de Dados Postgres 15 para o SIVO
   postgres:
     image: postgres:15
-    container_name: sivo_postgres
+    container_name: postgres_faker_database
     restart: unless-stopped
     environment:
       POSTGRES_DB: db_sivo_1
